@@ -1,0 +1,416 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:context="http://www.springframework.org/schema/context"
+	xmlns:tx="http://www.springframework.org/schema/tx" xmlns:jee="http://www.springframework.org/schema/jee"
+	xmlns:aop="http://www.springframework.org/schema/aop"
+	xsi:schemaLocation="http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans-3.0.xsd
+       http://www.springframework.org/schema/context http://www.springframework.org/schema/context/spring-context-3.0.xsd
+       http://www.springframework.org/schema/tx http://www.springframework.org/schema/tx/spring-tx-3.0.xsd
+       http://www.springframework.org/schema/jee http://www.springframework.org/schema/jee/spring-jee-3.0.xsd
+       http://www.springframework.org/schema/aop http://www.springframework.org/schema/aop/spring-aop-3.0.xsd">
+	<bean name="SampleTO_Attributes"
+		class="com.rahand.bpm.webapp.ui.pages.form.classDefinition.ClassInfo">
+		<constructor-arg name="supportedClass" value="java.lang.Class" />
+		<constructor-arg name="fieldInfoes">
+			<map>
+				<entry key="firstName">
+					<bean
+						class="com.rahand.bpm.webapp.ui.pages.form.classDefinition.FieldInfo">
+						<constructor-arg name="id" value="firstName" />
+						<property name="displayName" value="name" />
+					</bean>
+				</entry>
+			</map>
+		</constructor-arg>
+	</bean>
+
+	<bean name="BusinessRuleTO_Attributes"
+		class="com.rahand.bpm.webapp.ui.pages.form.classDefinition.ClassInfo">
+		<constructor-arg name="supportedClass"
+			value="com.rahand.bpm.service.data.ruleEngine.BusinessRuleTO" />
+		<constructor-arg name="fieldInfoes">
+			<map>
+				<entry key="name">
+					<bean
+						class="com.rahand.bpm.webapp.ui.pages.form.classDefinition.FieldInfo">
+						<constructor-arg name="id" value="name" />
+						<property name="displayName" value="Name" />
+						<property name="width" value="500px"></property>
+					</bean>
+				</entry>
+				<entry key="description">
+					<bean
+						class="com.rahand.bpm.webapp.ui.pages.form.classDefinition.FieldInfo">
+						<constructor-arg name="id" value="description" />
+						<property name="displayName" value="Desc" />
+						<property name="height" value="50px"></property>
+						<property name="width" value="500px"></property>
+					</bean>
+				</entry>
+				<entry key="enable">
+					<bean
+						class="com.rahand.bpm.webapp.ui.pages.form.classDefinition.FieldInfo">
+						<constructor-arg name="id" value="enable" />
+						<property name="displayName" value="enable" />
+					</bean>
+				</entry>
+				<entry key="script">
+					<bean
+						class="com.rahand.bpm.webapp.ui.pages.form.classDefinition.FieldInfo">
+						<constructor-arg name="id" value="script" />
+						<property name="displayName" value="description" />
+						<property name="height" value="300px"></property>
+						<property name="width" value="500px"></property>
+						<property name="styleName" value="left-to-right"></property>
+					</bean>
+				</entry>
+
+			</map>
+		</constructor-arg>
+
+	</bean>
+<bean name="CepTO_Attributes"
+		class="com.rahand.bpm.webapp.ui.pages.form.classDefinition.ClassInfo">
+		<constructor-arg name="supportedClass"
+			value="com.rahand.bpm.service.data.cep.CepTO" />
+		<constructor-arg name="fieldInfoes">
+			<map>
+				<entry key="name">
+					<bean
+						class="com.rahand.bpm.webapp.ui.pages.form.classDefinition.FieldInfo">
+						<constructor-arg name="id" value="name" />
+						<property name="displayName" value="name" />
+						<property name="width" value="500px">
+						</property>
+					</bean>
+				</entry>
+				<entry key="description">
+					<bean
+						class="com.rahand.bpm.webapp.ui.pages.form.classDefinition.FieldInfo">
+						<constructor-arg name="id" value="description" />
+						<property name="displayName" value="Desc" />
+						<property name="height" value="50px"></property>
+						<property name="width" value="500px"></property>
+					</bean>
+				</entry>
+				<entry key="enable">
+					<bean
+						class="com.rahand.bpm.webapp.ui.pages.form.classDefinition.FieldInfo">
+						<constructor-arg name="id" value="enable" />
+						<property name="displayName" value="Enable" />
+					</bean>
+				</entry>
+				<entry key="script">
+					<bean
+						class="com.rahand.bpm.webapp.ui.pages.form.classDefinition.FieldInfo">
+						<constructor-arg name="id" value="script" />
+						<property name="displayName" value="Query" />
+						<property name="height" value="300px"></property>
+						<property name="width" value="500px"></property>
+						<property name="styleName" value="left-to-right"></property>
+					</bean>
+				</entry>
+				<entry key="processName">
+					<bean
+						class="com.rahand.bpm.webapp.ui.pages.form.classDefinition.FieldInfo">
+						<constructor-arg name="id" value="processName" />
+						<property name="displayName" value="Active process" />
+						<property name="width" value="500px"></property>
+						<property name="styleName" value="left-to-right"></property>
+					</bean>
+				</entry>
+                 <entry key="processVar">
+					<bean
+						class="com.rahand.bpm.webapp.ui.pages.form.classDefinition.FieldInfo">
+						<constructor-arg name="id" value="processVar" />
+						<property name="displayName" value="input" />
+						<property name="width" value="500px"></property>
+						<property name="styleName" value="left-to-right"></property>
+					</bean>
+				</entry>
+
+			</map>
+		</constructor-arg>
+
+	</bean>
+
+
+
+	<bean name="WebserviceTO_Attributes"
+		class="com.rahand.bpm.webapp.ui.pages.form.classDefinition.ClassInfo">
+		<constructor-arg name="supportedClass"
+			value="com.rahand.bpm.service.data.serviceBus.WebserviceTO" />
+		<constructor-arg name="fieldInfoes">
+			<map>
+				<entry key="serviceName">
+					<bean
+						class="com.rahand.bpm.webapp.ui.pages.form.classDefinition.FieldInfo">
+						<constructor-arg name="id" value="serviceName" />
+						<property name="displayName" value="Name" />
+						<property name="readOnly" value="true" />
+						<property name="width" value="500px" />
+					</bean>
+				</entry>
+
+				<entry key="caption">
+					<bean
+						class="com.rahand.bpm.webapp.ui.pages.form.classDefinition.FieldInfo">
+						<constructor-arg name="id" value="caption" />
+						<property name="displayName" value="Title" />
+						<property name="width" value="500px" />
+					</bean>
+				</entry>
+
+				<entry key="version">
+					<bean
+						class="com.rahand.bpm.webapp.ui.pages.form.classDefinition.FieldInfo">
+						<constructor-arg name="id" value="version" />
+						<property name="displayName" value="Version" />
+						<property name="width" value="500px" />
+					</bean>
+				</entry>
+
+				<entry key="serviceIsEnabled">
+					<bean
+						class="com.rahand.bpm.webapp.ui.pages.form.classDefinition.FieldInfo">
+						<constructor-arg name="id" value="serviceIsEnabled" />
+						<property name="displayName" value="Enable" />
+					</bean>
+				</entry>
+
+				<entry key="address">
+					<bean
+						class="com.rahand.bpm.webapp.ui.pages.form.classDefinition.FieldInfo">
+						<constructor-arg name="id" value="address" />
+						<property name="displayName" value="Url" />
+						<property name="width" value="500px" />
+						<property name="styleName" value="wsdl-address-box" />
+					</bean>
+				</entry>
+				<entry key="wsdl">
+                    <bean
+                        class="com.rahand.bpm.webapp.ui.pages.form.classDefinition.FieldInfo">
+                        <constructor-arg name="id" value="wsdl" />
+                        <property name="displayName" value="WSDL" />
+                        <property name="width" value="500px" />
+                        <property name="styleName" value="wsdl-address-box" />
+                    </bean>
+                </entry>
+
+				<entry key="description">
+					<bean
+						class="com.rahand.bpm.webapp.ui.pages.form.classDefinition.FieldInfo">
+						<constructor-arg name="id" value="description" />
+						<property name="displayName" value="Desc" />
+						<property name="height" value="200px"></property>
+						<property name="width" value="500px" />
+					</bean>
+				</entry>
+			</map>
+		</constructor-arg>
+	</bean>
+
+	<bean name="WebserviceTypeTO_Attributes"
+		class="com.rahand.bpm.webapp.ui.pages.form.classDefinition.ClassInfo">
+		<constructor-arg name="supportedClass"
+			value="com.rahand.bpm.service.data.serviceBus.WebserviceTypeTO" />
+		<constructor-arg name="fieldInfoes">
+			<map>
+				<entry key="typeName">
+					<bean
+						class="com.rahand.bpm.webapp.ui.pages.form.classDefinition.FieldInfo">
+						<constructor-arg name="id" value="typeName" />
+						<property name="displayName" value="Name" />
+						<property name="readOnly" value="true" />
+					</bean>
+				</entry>
+
+				<entry key="caption">
+					<bean
+						class="com.rahand.bpm.webapp.ui.pages.form.classDefinition.FieldInfo">
+						<constructor-arg name="id" value="caption" />
+						<property name="displayName" value="Title" />
+					</bean>
+				</entry>
+
+				<entry key="isEnumeration">
+					<bean
+						class="com.rahand.bpm.webapp.ui.pages.form.classDefinition.FieldInfo">
+						<constructor-arg name="id" value="isEnumeration" />
+						<property name="displayName" value="Type" />
+						<property name="readOnly" value="true" />
+					</bean>
+				</entry>
+
+				<entry key="isPrimitive">
+					<bean
+						class="com.rahand.bpm.webapp.ui.pages.form.classDefinition.FieldInfo">
+						<constructor-arg name="id" value="isPrimitive" />
+						<property name="displayName" value="Type" />
+						<property name="readOnly" value="true" />
+					</bean>
+				</entry>
+			</map>
+		</constructor-arg>
+	</bean>
+
+	<bean name="WebserviceOperationTO_Attributes"
+		class="com.rahand.bpm.webapp.ui.pages.form.classDefinition.ClassInfo">
+		<constructor-arg name="supportedClass"
+			value="com.rahand.bpm.service.data.serviceBus.WebserviceOperationTO" />
+		<constructor-arg name="fieldInfoes">
+			<map>
+				<entry key="operationName">
+					<bean
+						class="com.rahand.bpm.webapp.ui.pages.form.classDefinition.FieldInfo">
+						<constructor-arg name="id" value="operationName" />
+						<property name="displayName" value="Action" />
+						<property name="readOnly" value="true" />
+					</bean>
+				</entry>
+
+				<entry key="bindingName">
+					<bean
+						class="com.rahand.bpm.webapp.ui.pages.form.classDefinition.FieldInfo">
+						<constructor-arg name="id" value="bindingName" />
+						<property name="displayName" value="binding" />
+						<property name="readOnly" value="true" />
+					</bean>
+				</entry>
+
+				<entry key="caption">
+					<bean
+						class="com.rahand.bpm.webapp.ui.pages.form.classDefinition.FieldInfo">
+						<constructor-arg name="id" value="caption" />
+						<property name="displayName" value="Title" />
+						<property name="width" value="100%" />
+					</bean>
+				</entry>
+
+
+				<entry key="descriptions">
+					<bean
+						class="com.rahand.bpm.webapp.ui.pages.form.classDefinition.FieldInfo">
+						<constructor-arg name="id" value="descriptions" />
+						<property name="displayName" value="Desc" />
+						<property name="height" value="200px"></property>
+						<property name="width" value="100%" />
+					</bean>
+				</entry>
+
+				<entry key="enabled">
+					<bean
+						class="com.rahand.bpm.webapp.ui.pages.form.classDefinition.FieldInfo">
+						<constructor-arg name="id" value="enabled" />
+						<property name="displayName" value="Enable" />
+					</bean>
+				</entry>
+
+			</map>
+		</constructor-arg>
+	</bean>
+
+	<bean name="WebserviceTypeMemberTO_Attributes"
+		class="com.rahand.bpm.webapp.ui.pages.form.classDefinition.ClassInfo">
+		<constructor-arg name="supportedClass"
+			value="com.rahand.bpm.service.data.serviceBus.WebserviceMemberTO" />
+		<constructor-arg name="fieldInfoes">
+			<map>
+				<entry key="memberName">
+					<bean
+						class="com.rahand.bpm.webapp.ui.pages.form.classDefinition.FieldInfo">
+						<constructor-arg name="id" value="memberName" />
+						<property name="displayName" value="Name" />
+						<property name="readOnly" value="true" />
+					</bean>
+				</entry>
+
+				<entry key="isList">
+					<bean
+						class="com.rahand.bpm.webapp.ui.pages.form.classDefinition.FieldInfo">
+						<constructor-arg name="id" value="isList" />
+						<property name="displayName" value="List" />
+						<property name="readOnly" value="true" />
+					</bean>
+				</entry>
+
+				<entry key="isNullable">
+					<bean
+						class="com.rahand.bpm.webapp.ui.pages.form.classDefinition.FieldInfo">
+						<constructor-arg name="id" value="isNullable" />
+						<property name="displayName" value="Required" />
+						<property name="readOnly" value="true" />
+					</bean>
+				</entry>
+
+				<entry key="caption">
+					<bean
+						class="com.rahand.bpm.webapp.ui.pages.form.classDefinition.FieldInfo">
+						<constructor-arg name="id" value="caption" />
+						<property name="displayName" value="Title" />
+					</bean>
+				</entry>
+
+				<entry key="editable">
+					<bean
+						class="com.rahand.bpm.webapp.ui.pages.form.classDefinition.FieldInfo">
+						<constructor-arg name="id" value="editable" />
+						<property name="displayName" value="editable" />
+					</bean>
+				</entry>
+
+				<entry key="defaultValue">
+					<bean
+						class="com.rahand.bpm.webapp.ui.pages.form.classDefinition.FieldInfo">
+						<constructor-arg name="id" value="defaultValue" />
+						<property name="displayName" value="Default" />
+					</bean>
+				</entry>
+			</map>
+		</constructor-arg>
+	</bean>
+
+	<bean name="JarFileTO_Attributes"
+		class="com.rahand.bpm.webapp.ui.pages.form.classDefinition.ClassInfo">
+		<constructor-arg name="supportedClass"
+			value="com.rahand.bpm.service.data.serviceBus.JarFileTO" />
+		<constructor-arg name="fieldInfoes">
+			<map>
+				<entry key="fileName">
+					<bean
+						class="com.rahand.bpm.webapp.ui.pages.form.classDefinition.FieldInfo">
+						<constructor-arg name="id" value="fileName" />
+						<property name="displayName" value="FileName" />
+						<property name="width" value="500px"></property>
+						<property name="readOnly" value = "true" />
+					</bean>
+				</entry>
+				<entry key="caption">
+					<bean
+						class="com.rahand.bpm.webapp.ui.pages.form.classDefinition.FieldInfo">
+						<constructor-arg name="id" value="caption" />
+						<property name="displayName" value="Title" />
+						<property name="width" value="500px"></property>
+					</bean>
+				</entry>
+				<entry key="description">
+					<bean
+						class="com.rahand.bpm.webapp.ui.pages.form.classDefinition.FieldInfo">
+						<constructor-arg name="id" value="description" />
+						<property name="displayName" value="Desc" />
+						<property name="height" value="200px"></property>
+						<property name="width" value="500px"></property>
+					</bean>
+				</entry>
+				<entry key="enable">
+                    <bean
+                        class="com.rahand.bpm.webapp.ui.pages.form.classDefinition.FieldInfo">
+                        <constructor-arg name="id" value="enable" />
+                        <property name="displayName" value="enable" />
+                    </bean>
+                </entry>
+
+			</map>
+		</constructor-arg>
+	</bean>
+</beans>

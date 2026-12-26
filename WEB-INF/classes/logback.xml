@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<configuration scan="true" scanPeriod="5 seconds">
+
+	<property name="LOG_DATA_HOME" value="./Log/BPM_CLIENT/" scope="CONTEXT" />
+	<!-- <include file="LoanOrg.logback.xml"/> -->
+
+	<property name="DIR" value="${LOG_DATA_HOME}" />
+
+	<appender name="console" class="ch.qos.logback.core.ConsoleAppender">
+		<!-- encoders are assigned the type ch.qos.logback.classic.encoder.PatternLayoutEncoder 
+			by default -->
+		<encoder>
+			<pattern>%date [%thread] %-5level %logger{36} - %msg%n
+				%msg%n
+			</pattern>
+		</encoder>
+
+	</appender>
+	
+	<appender name="FILE"
+    class="ch.qos.logback.core.rolling.RollingFileAppender">
+    <File>${DIR}/current_log.log</File>
+    <rollingPolicy class="ch.qos.logback.core.rolling.TimeBasedRollingPolicy">
+        <!-- rollover daily -->
+        <FileNamePattern>${DIR}/file.%d{yyyy-MM-dd}.%i.log.gz
+        </FileNamePattern>
+        <!-- keep 30 days' worth of history -->
+        <MaxHistory>30</MaxHistory>
+        <!-- or whenever the file size reaches 10MB -->
+        <timeBasedFileNamingAndTriggeringPolicy
+            class="ch.qos.logback.core.rolling.SizeAndTimeBasedFNATP">
+            <maxFileSize>200KB</maxFileSize>
+        </timeBasedFileNamingAndTriggeringPolicy>
+    </rollingPolicy>
+    <encoder class="ch.qos.logback.classic.encoder.PatternLayoutEncoder">
+        <Pattern>%date [%thread] %-5level %logger{36} - %msg%n
+        </Pattern>
+    </encoder>
+</appender>
+	
+
+    <root level="error">
+		<appender-ref ref="FILE" />
+	</root>
+	<logger name="org.springframework" additivity="false">
+		<level value="error" />
+		<appender-ref ref="FILE" />
+	</logger>
+	
+	<logger name="org.activiti.engine" additivity="false">
+		<level value="error" />
+		<appender-ref ref="FILE" />
+	</logger>
+	<logger name="org.springframework.context" additivity="false">
+		<level value="error" />
+		<appender-ref ref="FILE" />
+	</logger>
+	<logger name="org.springframework.beans" additivity="false">
+		<level value="error" />
+		<appender-ref ref="FILE" />
+	</logger>
+	<logger name="org.springframework.web" additivity="false">
+		<level value="debug" />
+		<appender-ref ref="FILE" />
+	</logger>
+	<logger name="org.springframework.scheduling" additivity="false">
+		<level value="error" />
+		<appender-ref ref="FILE" />
+	</logger>
+	<logger name="org.quartz" additivity="false">
+		<level value="error" />
+		<appender-ref ref="FILE" />
+	</logger>
+	<logger name="org.apache.cxf" additivity="false">
+		<level value="error" />
+		<appender-ref ref="FILE" />
+	</logger>
+	
+	<logger name="com.rahand.bpm" additivity="false">
+		<level value="debug" />
+		<appender-ref ref="FILE" />
+	</logger>
+	
+<logger name="com.rahand.bpm.webapp.ui" additivity="false">
+		<level value="error" />
+		<appender-ref ref="FILE" />
+	</logger>
+
+<logger name="com.rahand.bpm.webapp.ui.mvp" additivity="false">
+		<level value="error" />
+		<appender-ref ref="FILE" />
+	</logger>
+
+
+</configuration>

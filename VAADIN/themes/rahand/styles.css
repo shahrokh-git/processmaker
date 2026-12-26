@@ -1,0 +1,105 @@
+@import url(../runo/styles.css);
+
+.login {
+    background-image: url(ideaBG.jpeg);
+    background-position: center;
+    background-repeat: no-repeat;
+}
+.topbar {
+    background-image: url(ideaBG.jpeg);
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.footer {
+    background-image: url(rahand.png);
+    background-position: top;
+    background-repeat: no-repeat;
+    background-color: white;
+    background-size: 150px 35px;
+
+}
+
+.Logo-panel {
+    background-image: url(SmartIdea.png);
+       background-position: center;
+       background-repeat: no-repeat;
+       background-size: contain;
+}
+
+.logo1 {
+    background-image: url(logo3.png);
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.v-menubar-submenu-indicator {
+    display: none;
+    /* Arial has the most coverage for geometric entity characters */
+    font-family: Tahoma;
+}
+
+.v-menubar-more-menuitem {
+    /* Arial has the most coverage for geometric entity characters */
+    font-family: Tahoma;
+}
+.v-slider-feedback {
+    padding: 2px 5px;
+    background: #444;
+    color: #fff;
+    font-size: 11px;
+    line-height: 13px;
+    font-weight: bold;
+    font-family:Tahoma;
+    border-radius: 4px;
+    -webkit-border-radius: 4px;
+    -moz-border-radius: 4px;
+    margin: -2px 0 0 2px;
+    text-shadow: 0 1px 0 #000;
+}
+
+.v-app,
+.v-window,
+.v-popupview-popup,
+.v-tooltip,
+.v-app input,
+.v-app select,
+.v-app button,
+.v-app textarea,
+.v-window input,
+.v-window select,
+.v-window button,
+.v-window textarea,
+.v-popupview-popup input,
+.v-popupview-popup select,
+.v-popupview-popup button,
+.v-popupview-popup textarea,
+.v-filterselect-suggestpopup,
+.v-datefield-popup,
+.v-contextmenu,
+.v-Notification,
+.v-menubar-submenu,
+.v-drag-element,
+.v-table-header-drag {
+    font-family: Tahoma;
+    font-size: 13px;
+    line-height: normal;
+    color: darkblue;
+}
+
+.v-label-h1,
+.v-label-h2,
+.v-caption-h1,
+.v-caption-h2,
+.white .v-label-h1,
+.white .v-label-h2,
+.white .v-caption-h1,
+.white .v-caption-h2 {
+    font-family: Tahoma;
+    font-size: 20px;
+    line-height: 30px;
+    font-weight: bold;
+    color: #44698b;
+    letter-spacing: -0.02em;
+    text-shadow: #fff 0 -1px 1px;
+}

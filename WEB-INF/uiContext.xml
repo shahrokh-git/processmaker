@@ -1,0 +1,154 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:context="http://www.springframework.org/schema/context"
+	xsi:schemaLocation="http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans-3.0.xsd
+		http://www.springframework.org/schema/context http://www.springframework.org/schema/context/spring-context-3.0.xsd">
+
+	<bean id="uiElements" class="com.rahand.bpm.webapp.ui.widgets.UiElements">
+		<property name="views">
+			<map>
+				<entry key="masterPage" value="profile, notification, menu, breadcrumbs, footer" />
+
+			</map>
+		</property>
+	</bean>
+
+	<!-- Default Menu -->
+	<bean id="menu" class=" com.rahand.bpm.webapp.ui.widgets.menu.MainMenuComponent"
+		scope="session" lazy-init="true" />
+
+	<bean id="pageChangeEventHandler"
+		class="com.rahand.bpm.webapp.ui.widgets.events.PageChangeEventHandler"
+		scope="session" init-method="init">
+		<property name="eventManager" ref="uiEventManagerImpl" />
+		<property name="controller" ref="webNavigationController" />
+		<property name="presenterFactory" ref="beanMapperPresenterFactory" />
+	</bean>
+
+	<bean id="uiEventManagerImpl"
+		class="com.rahand.bpm.webapp.ui.widgets.events.UiEventManagerImpl"
+		scope="session">
+	</bean>
+
+	<!-- Default LOGO -->
+	<bean id="logo" class="com.rahand.bpm.webapp.ui.widgets.LogoComponent"
+		scope="session" lazy-init="true" />
+
+	<!-- Default LOGO -->
+	<bean id="notification"
+		class="com.rahand.bpm.webapp.ui.widgets.notif.TaskNotificationComponent"
+		scope="session" lazy-init="true" />
+
+	<!-- Default LOGO -->
+	<bean id="profile" class="com.rahand.bpm.webapp.ui.widgets.ProfileComponent"
+		scope="session" lazy-init="true">
+		<property name="i18nManager" ref="i18nManager" />
+	</bean>
+
+	<!-- Default BreadCrumbs -->
+	<bean id="breadcrumbs" class="com.rahand.bpm.webapp.ui.widgets.BreadCrumbsComponent"
+		scope="session" lazy-init="true" />
+
+	<!-- Default Footer -->
+
+	<bean id="footer" class="com.rahand.bpm.webapp.ui.widgets.FooterComponent"
+		scope="session" lazy-init="true" />
+
+
+
+
+	<!-- Custom form property renderers can be plugged in here -->
+	<bean id="formPropertyRendererManager"
+		class="com.rahand.bpm.webapp.ui.form.FormPropertyRendererManager"
+		lazy-init="true">
+		<!-- Default renderer -->
+		<property name="noTypePropertyRenderer">
+			<bean class="com.rahand.bpm.webapp.ui.form.StringFormPropertyRenderer" />
+		</property>
+
+		<!-- Renderers by property type -->
+		<property name="propertyRenderers">
+			<list>
+				<bean class="com.rahand.bpm.webapp.ui.form.DoubleFormPropertyRenderer" />
+				<bean class="com.rahand.bpm.webapp.ui.form.StringFormPropertyRenderer" />
+				<bean class="com.rahand.bpm.webapp.ui.form.PasswordFormPropertyRenderer" />
+				<bean class="com.rahand.bpm.webapp.ui.form.MoneyFormPropertyRenderer" />
+				<bean class="com.rahand.bpm.webapp.ui.form.EnumFormPropertyRenderer" />
+				<bean class="com.rahand.bpm.webapp.ui.form.DynamicEnumFormPropertyRenderer" />
+				<bean class="com.rahand.bpm.webapp.ui.form.LongFormPropertyRenderer" />
+				<bean class="com.rahand.bpm.webapp.ui.form.DateFormPropertyRenderer" />
+				<bean class="com.rahand.bpm.webapp.ui.form.BooleanFormPropertyRenderer" />
+				<bean class="com.rahand.bpm.webapp.ui.form.MonthFormPropertyRenderer" />
+				<bean class="com.rahand.bpm.webapp.ui.form.user.UserFormPropertyRenderer" />
+				<bean class="com.rahand.bpm.webapp.ui.form.role.RoleFormPropertyRenderer" />
+				<bean class="com.rahand.bpm.webapp.ui.form.DescriptionFormPropertyRenderer" />
+				<bean class="com.rahand.bpm.webapp.ui.form.entitlement.EntitlementFormPropertyRenderer" />
+				<bean class="com.rahand.bpm.webapp.ui.form.branch.BranchFormPropertyRenderer" />
+				<bean class="com.rahand.bpm.webapp.ui.form.currency.CurrencyFormPropertyRenderer" />
+				<bean class="com.rahand.bpm.webapp.ui.form.table.rich.RichTableFormPropertyRenderer" />
+				<bean class="com.rahand.bpm.webapp.ui.process.ui.form.ProcessDefinitionFormPropertyRenderer" />
+				<bean class="com.rahand.bpm.webapp.ui.form.DateRangePropertyRenderer" />
+				<bean class="com.rahand.bpm.webapp.ui.form.IntRangePropertyRenderer" />
+				<bean class="com.rahand.bpm.webapp.ui.form.loanType.LoanTypeFormPropertyRenderer" />
+				<bean class="com.rahand.bpm.webapp.ui.form.FileFormPropertyRenderer" />
+				
+			</list>
+		</property>
+	</bean>
+
+	<bean id="formTypeManager" class="com.rahand.bpm.framework.bpmEngine.FormTypeManager"
+		lazy-init="true">
+
+		<!-- form types -->
+		<property name="formTypes">
+			<list>
+				<bean class="com.rahand.bpm.enginetype.DoubleFormType" />
+				<bean class="com.rahand.bpm.enginetype.BooleanFormType" />
+				<bean class="com.rahand.bpm.enginetype.MoneyFormType" />
+				<bean class="com.rahand.bpm.enginetype.PasswordFormType" />
+				<bean class="com.rahand.bpm.enginetype.DateFormType" />
+				<bean class="com.rahand.bpm.enginetype.EnumFormType" />
+				<bean class="com.rahand.bpm.enginetype.DynamicEnumFormType" />
+				<bean class="com.rahand.bpm.enginetype.LongFormType" />
+				<bean class="com.rahand.bpm.enginetype.MonthFormType" />
+				<bean class="com.rahand.bpm.enginetype.ProcessDefinitionFormType" />
+				<bean class="com.rahand.bpm.enginetype.StringFormType" />
+				<bean class="com.rahand.bpm.ui.mvp.idm.form.UserFormType" />
+				<bean class="com.rahand.bpm.ui.mvp.idm.form.RoleFormType" />
+				<bean class="com.rahand.bpm.ui.mvp.idm.form.EntitlementFormType" />
+				<bean class="com.rahand.bpm.ui.mvp.idm.form.BranchFormType" />
+				<bean class="com.rahand.bpm.ui.mvp.idm.form.CurrencyFormType" />
+				<bean class="com.rahand.bpm.enginetype.TableFormType" />
+				<bean class="com.rahand.bpm.ui.mvp.process.form.ProcessDefinitionFormType" />
+				<bean class="com.rahand.bpm.enginetype.DateRangeFormType"></bean>
+				<bean class="com.rahand.bpm.enginetype.IntRangeFormType"></bean>
+				<bean class="com.rahand.bpm.webapp.ui.form.loanType.LoanTypeFormType"></bean>
+				<bean class="com.rahand.bpm.enginetype.DescriptionFormType"></bean>
+				<bean class="com.rahand.bpm.enginetype.FileFormType"></bean>
+				<bean class="com.rahand.bpm.enginetype.PayGetFormType"></bean>
+				<bean class="com.rahand.bpm.enginetype.GroupFieldFormType"></bean>
+				<bean class="com.rahand.bpm.enginetype.CommandFormType"></bean>
+				<bean class="com.rahand.bpm.enginetype.PortfolioFormType"></bean>
+				<bean class="com.rahand.bpm.enginetype.MaterialOfProjectFormType"></bean>
+				<bean class="com.rahand.bpm.enginetype.ProductsOfProjectFormType"></bean>
+				<bean class="com.rahand.bpm.enginetype.LoanPortfolioLicenseFormType"></bean>
+
+			</list>
+		</property>
+	</bean>
+	<!-- Variable value rendering -->
+
+
+
+	<bean name="explorerApp" class="com.rahand.bpm.webapp.ExplorerApp"
+		scope="session">
+		<property name="useJavascriptDiagram" value="True" />
+	</bean>
+
+	<bean name="uploadConfiguration" class="com.rahand.bpm.webapp.UploadConfiguration">
+		<property name="initialBuffer" value="1049000" />
+		<property name="maximumSize" value="6293000" />
+	</bean>
+
+
+</beans>

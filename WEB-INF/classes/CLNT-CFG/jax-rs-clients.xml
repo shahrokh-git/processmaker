@@ -1,0 +1,116 @@
+<beans xmlns="http://www.springframework.org/schema/beans"
+	xmlns:cxf="http://cxf.apache.org/core"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xmlns:jaxws="http://cxf.apache.org/jaxws"
+	xmlns:jaxrs="http://cxf.apache.org/jaxrs"     
+    xmlns:context="http://www.springframework.org/schema/context"
+    xmlns:util="http://www.springframework.org/schema/util"
+	xsi:schemaLocation="
+http://www.springframework.org/schema/beans 
+http://www.springframework.org/schema/beans/spring-beans.xsd
+http://cxf.apache.org/jaxws 
+http://cxf.apache.org/schemas/jaxws.xsd
+http://cxf.apache.org/jaxrs
+http://cxf.apache.org/schemas/jaxrs.xsd
+http://cxf.apache.org/core 
+http://cxf.apache.org/schemas/core.xsd
+http://cxf.apache.org/transports/http/configuration 
+http://cxf.apache.org/schemas/configuration/http-conf.xsd
+http://www.springframework.org/schema/context
+http://www.springframework.org/schema/context/spring-context-3.0.xsd
+http://www.springframework.org/schema/util
+http://www.springframework.org/schema/util/spring-util-2.5.xsd
+">
+	  
+  <bean class="org.springframework.beans.factory.config.PropertyPlaceholderConfigurer"/>
+    
+    <util:list id="addressList">
+         <value>http://bpmshost:8080/bpmshost/services/</value> 
+    </util:list>
+<!-- 
+     <bean id="SequentialAddresses" class="org.apache.cxf.clustering.SequentialStrategy"  scope="session"> 
+         <property name="alternateAddresses"> 
+             <ref bean="addressList"/> 
+         </property> 
+     </bean> 
+
+     <bean id="RandomAddresses" class="org.apache.cxf.clustering.RandomStrategy"  scope="session"> 
+         <property name="alternateAddresses"> 
+             <ref bean="addressList"/> 
+         </property> 
+     </bean> 
+
+     <bean id="failover1" 
+ 	       class="org.apache.cxf.jaxrs.features.clustering.FailoverFeature"  scope="session"> 
+ 	     <property name="strategy" ref="SequentialAddresses" /> 
+    </bean> 
+
+ 	
+ 	<bean id="failover2" 
+ 		   class="org.apache.cxf.jaxrs.features.clustering.FailoverFeature" 
+ 		     scope="session"> 
+ 		  <property name="strategy" ref="RandomAddresses" /> 
+ 	</bean> 
+-->
+<bean id="WSClientServiceMngrInterceptor" class="com.rahand.bpm.framework.security.WSClientServiceMngrInterceptor" >
+     </bean>
+
+     
+  <!-- 
+    <jaxrs:client id="failoverSequential" address="http://localhost:8080/initialAddress">
+       <jaxrs:outInterceptors>
+         <ref bean="WSClientServiceMngrInterceptor"/>    
+       </jaxrs:outInterceptors>
+       <jaxrs:features>
+           <ref bean="failover1"/>
+       </jaxrs:features>
+    </jaxrs:client>
+
+    <jaxrs:client id="failoverRandom" address="http://localhost:8080/initialAddress">
+       <jaxrs:features>
+           <ref bean="failover2"/>
+       </jaxrs:features>
+    </jaxrs:client>
+-->
+    
+    <bean  id="jaxbProvider" class="org.codehaus.jackson.jaxrs.JacksonJaxbJsonProvider" 
+     scope="session"></bean>
+    <!--
+
+    <bean  id="expHandler" class="com.rahand.bpm.framework.security.ClientExceptionHandler"
+     scope="session"></bean>
+    -->
+    <bean id="jaxrsClientFactoryBean"  
+    class="org.apache.cxf.jaxrs.client.JAXRSClientFactoryBean" 
+     scope="session"> 
+     <property name="address" value="http://bpmshost:8080/bpmshost/services/" />
+    <!--  <property name="receiveTimeout" value="300000" />-->
+         <!-- 
+         <property name="features"> 
+             <ref bean="failover1"/>  
+         </property>    
+        
+          <property name="outInterceptor">
+          <list>
+          <ref bean="WSClientServiceMngrInterceptor"/>        
+          </list>
+        </property>      
+         -->
+          <property name="providers">
+          <list>
+          <ref bean="jaxbProvider"/>  
+         <!-- <ref bean="expHandler"/>  -->
+         </list>
+        </property>        
+    </bean> 
+     
+     <!--  
+     <bean id="myWebClient" class="org.apache.cxf.jaxrs.client.WebClient" 
+           factory-method="createWebClient" factory-bean="jaxrsClientFactoryBean" > 
+      
+    </bean> 
+    -->
+ 
+</beans>
+
+ 
